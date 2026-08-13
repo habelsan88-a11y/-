@@ -1,3 +1,4 @@
+ // Nour Alnajjar
 const supportedCurrencies = {
   USD: { ar: "الدولار الأمريكي", en: "US Dollar" },
   EUR: { ar: "اليورو", en: "Euro" },
@@ -57,17 +58,17 @@ function formatNumber(value) {
 }
 
 function formatCurrency(value, currency) {
-  return `${formatNumber(value)} ${currency}`;
+  return ${formatNumber(value)} ${currency};
 }
 
 function getCurrencyLabel(currency) {
   const info = supportedCurrencies[currency] || { ar: currency, en: currency };
-  return `${currency} — ${info.ar} / ${info.en}`;
+  return ${currency} — ${info.ar} / ${info.en};
 }
 
 function setStatus(message, type = "success") {
   statusBox.textContent = message;
-  statusBox.className = `status ${type}`;
+  statusBox.className = status ${type};
 }
 
 function setAuthMessage(message, type = "success") {
@@ -79,7 +80,7 @@ function setAuthMessage(message, type = "success") {
 
   authMessage.classList.remove("hidden");
   authMessage.textContent = message;
-  authMessage.className = `status ${type}`;
+  authMessage.className = status ${type};
 }
 
 function getUsers() {
@@ -124,8 +125,7 @@ function showAuthScreen() {
   authScreen.classList.remove("hidden");
   localStorage.removeItem(CURRENT_USER_KEY);
 }
-
-function handleAuthSubmit(event) {
+[8/12/2026 2:12 AM] Nour alnajjar🤍: function handleAuthSubmit(event) {
   event.preventDefault();
   const name = authName.value.trim();
   const email = authEmail.value.trim().toLowerCase();
@@ -194,7 +194,7 @@ function renderRateSummary() {
       const value = rates[currency] ?? fallbackRates[currency];
       const formatted = value.toFixed(6);
       const label = getCurrencyLabel(currency);
-      return `
+      return 
         <div class="rate-pill">
           <div class="rate-pill-top">
             <span class="rate-currency">${currency}</span>
@@ -203,10 +203,10 @@ function renderRateSummary() {
           <div class="rate-pill-label">${label}</div>
           <div class="rate-pill-foot">1 ${currency} = ${(1 / value).toFixed(6)} USD</div>
         </div>
-      `;
+      ;
     });
 
-  rateSummary.innerHTML = `
+  rateSummary.innerHTML = 
     <div class="rate-summary-header">
       <strong>أسعار العملات الحالية</strong>
       <span class="rate-summary-subtitle">محدثة تلقائيًا عند توفر البيانات</span>
@@ -223,17 +223,17 @@ function renderRateSummary() {
       ${items.join("")}
     </div>
     <div class="rate-note">تم التحقق من أحدث قيمة من API: 1 USD = ${((rates.EUR ?? fallbackRates.EUR)).toFixed(6)} EUR · ${((rates.TRY ?? fallbackRates.TRY)).toFixed(6)} TRY · ${((rates.SYP ?? fallbackRates.SYP)).toFixed(6)} SYP</div>
-  `;
+  ;
 }
 
 function renderConversion(amount, from, to, rate) {
   const result = amount * rate;
   convertedAmount.textContent = formatCurrency(result, to);
-  conversionMeta.innerHTML = `
+  conversionMeta.innerHTML = 
     <div>${formatCurrency(amount, from)} = ${formatCurrency(result, to)}</div>
     <div>سعر الصرف المستخدم: 1 ${from} = ${rate.toFixed(6)} ${to} · ${getCurrencyLabel(to)}</div>
     <div>آخر تحديث: ${lastUpdatedText}</div>
-  `;
+  ;
 }
 
 function convertCurrency() {
@@ -241,19 +241,18 @@ function convertCurrency() {
   const from = fromCurrency.value;
   const to = toCurrency.value;
 
-  if (!amount || amount <= 0 || Number.isNaN(amount)) {
+  if (!amount  amount <= 0  Number.isNaN(amount)) {
     convertedAmount.textContent = "0.00";
     conversionMeta.textContent = "يرجى إدخال مبلغ صحيح أكبر من الصفر.";
     setStatus("إدخال غير صالح. الرجاء إدخال مبلغ صحيح.", "error");
     return;
   }
-
-  const rate = getRate(from, to);
+[8/12/2026 2:12 AM] Nour alnajjar🤍: const rate = getRate(from, to);
   renderConversion(amount, from, to, rate);
   setStatus(
     usingFallback
-      ? `تم استخدام أسعار بديلة لأن البيانات من API غير متاحة حالياً. آخر تحديث: ${lastUpdatedText}`
-      : `تم التحويل بنجاح باستخدام أحدث سعر متوفر. آخر تحديث: ${lastUpdatedText}`,
+      ? تم استخدام أسعار بديلة لأن البيانات من API غير متاحة حالياً. آخر تحديث: ${lastUpdatedText}
+      : تم التحويل بنجاح باستخدام أحدث سعر متوفر. آخر تحديث: ${lastUpdatedText},
     "success"
   );
 }
@@ -312,7 +311,7 @@ async function loadRates() {
 
     usingFallback = false;
     renderRateSummary();
-    setStatus(`تم تحميل أسعار الصرف الحية بنجاح. آخر تحديث: ${lastUpdatedText}`, "success");
+    setStatus(تم تحميل أسعار الصرف الحية بنجاح. آخر تحديث: ${lastUpdatedText}, "success");
     convertCurrency();
   } catch (error) {
     console.error(error);
@@ -361,7 +360,7 @@ window.addEventListener("focus", () => {
 
 function populateCurrencyOptions() {
   const options = currencyOrder
-    .map((currency) => `<option value="${currency}">${currency} — ${supportedCurrencies[currency].ar} / ${supportedCurrencies[currency].en}</option>`)
+    .map((currency) => <option value="${currency}">${currency} — ${supportedCurrencies[currency].ar} / ${supportedCurrencies[currency].en}</option>)
     .join("");
 
   fromCurrency.innerHTML = options;
@@ -380,5 +379,3 @@ if (savedUser) {
 }
 
 renderRateSummary();
-
-// رفع كومينت
